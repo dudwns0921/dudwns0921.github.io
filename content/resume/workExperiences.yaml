@@ -23,6 +23,9 @@
         - title: Pickle - 차량용 오디오 큐레이션 서비스
           period: 2026.10 - 진행 중
           role: Android Developer
+          links:
+            - label: 서비스 소개
+              href: https://pickle.obigo.ai/
           description: 르노·볼보·폴스타·현대 차량에 출시된 오비고 자체 오디오 큐레이션 서비스 「Pickle」의 Android Automotive OS(AAOS) 앱 개발.
           techStack: [ Kotlin, Android Automotive OS, Media3, Coroutines, Retrofit, Claude Code ]
           achievements:
