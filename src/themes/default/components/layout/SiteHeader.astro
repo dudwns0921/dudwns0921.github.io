@@ -1,6 +1,7 @@
 ---
 // 이력서와 블로그가 함께 쓰는 머리. 넓은 화면(sm 이상)은 로고 + 가로 메뉴,
-// 좁은 화면은 로고 + 메뉴 단추이고 단추를 누르면 오른쪽에서 사이드 메뉴가 열린다.
+// 좁은 화면은 로고 + 메뉴 단추이고 단추를 누르면 오른쪽에서 사이드 메뉴가 밀려 들어온다
+// (배경은 서서히 어두워지고, 닫을 때는 반대로. 움직임 줄이기 설정이면 바로 열고 닫는다).
 // 머리 전체가 no-pdf라 이력서 PDF에는 나오지 않는다.
 import DotComponent from '../common/DotComponent';
 import DownloadPDFButton from '../DownloadPDFButton';
@@ -49,10 +50,13 @@ const linkClass = (item: NavItem) =>
   </button>
 </header>
 
-<div id="site-drawer" class="no-pdf fixed inset-0 z-50 sm:hidden" hidden>
-  <div class="site-drawer-close absolute inset-0 bg-black/40" aria-hidden="true"></div>
+<div id="site-drawer" class="group no-pdf fixed inset-0 z-50 sm:hidden" hidden>
+  <div
+    class="site-drawer-close absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 ease-out group-data-open:opacity-100 motion-reduce:transition-none"
+    aria-hidden="true"
+  ></div>
   <aside
-    class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto bg-white p-6 shadow-xl"
+    class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] translate-x-full flex-col gap-6 overflow-y-auto bg-white p-6 shadow-xl transition-transform duration-300 ease-out group-data-open:translate-x-0 motion-reduce:transition-none"
     role="dialog"
     aria-modal="true"
     aria-label="사이트 메뉴"
@@ -91,9 +95,25 @@ const linkClass = (item: NavItem) =>
 <script>
   const drawer = document.getElementById('site-drawer');
   const opener = document.querySelector<HTMLButtonElement>('.site-drawer-open');
+  // 트랜지션 길이 (duration-300과 맞춘다). 닫는 애니메이션이 끝난 뒤 hidden을 다시 건다.
+  const DURATION_MS = 300;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (drawer && opener) {
+    let isOpen = false;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
     const setOpen = (open: boolean) => {
-      drawer.hidden = !open;
+      if (open === isOpen) return;
+      isOpen = open;
+      clearTimeout(hideTimer);
+      if (open) {
+        drawer.hidden = false;
+        void drawer.offsetWidth; // 닫힌 위치를 먼저 그려야 열릴 때 움직임이 보인다
+        drawer.dataset.open = '';
+      } else {
+        delete drawer.dataset.open;
+        if (reducedMotion.matches) drawer.hidden = true;
+        else hideTimer = setTimeout(() => (drawer.hidden = true), DURATION_MS);
+      }
       opener.setAttribute('aria-expanded', String(open));
       document.documentElement.style.overflow = open ? 'hidden' : '';
       if (open) drawer.querySelector<HTMLElement>('nav a')?.focus();
@@ -103,9 +123,9 @@ const linkClass = (item: NavItem) =>
     drawer.querySelectorAll('.site-drawer-close').forEach((el) => el.addEventListener('click', () => setOpen(false)));
     drawer.querySelectorAll('a').forEach((el) => el.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !drawer.hidden) setOpen(false);
+      if (e.key === 'Escape' && isOpen) setOpen(false);
     });
     // 넓은 화면으로 돌아가면 닫는다.
-    matchMedia('(min-width: 640px)').addEventListener('change', (e) => e.matches && !drawer.hidden && setOpen(false));
+    matchMedia('(min-width: 640px)').addEventListener('change', (e) => e.matches && isOpen && setOpen(false));
   }
 </script>
