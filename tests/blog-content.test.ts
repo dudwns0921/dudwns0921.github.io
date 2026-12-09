@@ -19,7 +19,7 @@ const read = (kind: 'posts' | 'drafts') =>
 
 const allPosts = read('posts');
 // Hexo에서 옮긴 뒤 이 저장소에서 새로 낸 글. 옛 주소 목록 · 본문 고정값과 상관없으므로 아래 이전 검사에서 뺀다.
-const NEW_POSTS = ['Using-AI-Well'];
+const NEW_POSTS = ['Using-AI-Well', 'CarPlay-and-AAOS'];
 const posts = allPosts.filter((p) => !NEW_POSTS.includes(p.slug));
 const drafts = read('drafts');
 const fixture = (name: string) =>
