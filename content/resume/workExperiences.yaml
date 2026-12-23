@@ -20,7 +20,7 @@
           description: 르노·볼보·폴스타·현대 차량에 출시된 오비고 자체 오디오 큐레이션 서비스 「Pickle」의 Android Automotive OS(AAOS) 앱 개발.
           techStack: [ Kotlin, Android Automotive OS, Media3, Coroutines, Retrofit, Claude Code ]
           achievements:
-            - description: "**망 복구 후 첫 화면 표시 시간 약 97% 단축** — 망이 돌아오는 순간을 감지해 남은 재시도 대기를 건너뛰도록 개선"
+            - description: "**네트워크 복구 후 첫 화면 표시 시간 약 97% 단축** — 네트워크가 돌아오는 순간을 감지해 남은 재시도 대기를 건너뛰도록 개선"
               strong: false
             - description: 메모리 기준선 측정으로 30분 연속 재생 시 증가 거의 0 확인, 닫힌 화면 누수 1→0
               strong: false
