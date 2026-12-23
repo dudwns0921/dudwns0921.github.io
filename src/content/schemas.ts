@@ -62,6 +62,8 @@ export const projectSchema = z
     description: z.string(),
     techStack: z.array(z.string().min(1)),
     achievements: z.array(achievementSchema),
+    // 값이 있으면 카드를 한 줄 전체 폭 · 파란 테두리로 돋보이게 하고, 이 글자를 꼬리표로 단다.
+    featured: z.string().min(1).optional(),
   })
   .strict();
 

@@ -13,9 +13,38 @@ interface ProjectInfoProps {
   titleSize?: string;
 }
 
+// featured가 있는 프로젝트는 그리드 한 줄 전체를 차지하는 유리(글라스모피즘) 카드로 그린다.
+// 유리가 유리처럼 보이려면 뒤에 비칠 색이 있어야 한다: 카드 뒤(조금 바깥까지)에 색 빛을 깔고,
+// 색 빛은 연하게 둔다 (진하고 또렷한 원은 본인이 뺐다, 2026-12-23). 그 위에 반투명 흰 판 + backdrop blur(24px) · saturate(180%) (흐림이 빼앗는 채도를 되살림) + 흰 1px 테두리 · 윗면 하이라이트를 얹고,
+// 왼쪽 위에서 비스듬히 비치는 반사광 한 겹을 더한다. 참고: Setproduct 'Glassmorphism UI design' (2026).
+const FEATURED_CARD = ' md:col-span-2 isolate rounded-2xl p-6';
+const GLASS_PANE =
+  'pointer-events-none absolute inset-0 -z-10 rounded-2xl border border-white/80 bg-white/20 backdrop-blur-[22px] backdrop-saturate-[190%] shadow-[0_12px_40px_rgba(31,38,135,0.16),inset_0_1px_0_rgba(255,255,255,1),inset_1px_0_0_rgba(255,255,255,0.6),inset_0_-1px_0_rgba(255,255,255,0.3),inset_0_0_24px_rgba(255,255,255,0.35)]';
+const GLASS_SHEEN =
+  'pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-[linear-gradient(125deg,rgba(255,255,255,0.75)_0%,rgba(255,255,255,0.2)_22%,rgba(255,255,255,0)_40%,rgba(255,255,255,0)_70%,rgba(255,255,255,0.25)_100%)]';
+const FEATURED_TAG =
+  "mb-2 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/60 px-2.5 py-0.5 text-xs font-semibold text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur before:block before:h-1.5 before:w-1.5 before:rounded-full before:bg-blue-500 before:content-['']";
+
 const ProjectInfo = ({ project, titleSize }: ProjectInfoProps) => (
-  <div className="relative flex flex-col gap-4">
+  <div className={`relative flex flex-col gap-4${project.featured ? FEATURED_CARD : ''}`}>
+    {project.featured && (
+      <>
+        <div aria-hidden="true" className="pointer-events-none absolute -inset-3 -z-20">
+          <div className="absolute left-0 top-0 h-44 w-44 rounded-full bg-sky-300/60 blur-2xl" />
+          <div className="absolute bottom-0 right-6 h-52 w-52 rounded-full bg-violet-300/50 blur-2xl" />
+          <div className="absolute right-1/3 top-6 h-32 w-32 rounded-full bg-pink-200/50 blur-2xl" />
+          <div className="absolute bottom-4 left-1/4 h-28 w-28 rounded-full bg-amber-200/50 blur-2xl" />
+        </div>
+        <div aria-hidden="true" className={GLASS_PANE} />
+        <div aria-hidden="true" className={GLASS_SHEEN} />
+      </>
+    )}
     <div>
+      {project.featured && (
+        <span className={FEATURED_TAG}>
+          {project.featured}
+        </span>
+      )}
       <InfoItem
         title={project.title}
         subInfo={project.period}
