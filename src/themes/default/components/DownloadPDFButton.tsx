@@ -30,10 +30,10 @@ const DownloadPDFButton = ({ pdfUrl, size = 'md', block = false }: { pdfUrl: str
   return (
     <button
       onClick={handleDownloadPDF}
-      className={`text-white bg-blue-500 rounded flex items-center justify-center transition ${size === 'sm' ? 'px-3 py-1.5 text-sm' : 'px-4 py-2 min-w-[120px]'} ${block ? 'w-full' : ''}
+      className={`text-white bg-gray-900 rounded-full flex items-center justify-center transition ${size === 'sm' ? 'px-3 py-1.5 text-sm' : 'px-4 py-2 min-w-[120px]'} ${block ? 'w-full' : ''}
         ${loading
           ? 'cursor-not-allowed opacity-70'
-          : 'hover:bg-blue-600'
+          : 'hover:bg-gray-700'
         }`}
       disabled={loading}
     >

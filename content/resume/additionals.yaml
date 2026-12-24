@@ -1,6 +1,3 @@
-# 맨 아래 링크 목록. 블로그 · 게임은 웹 이력서 머리 메뉴로 가므로 두지 않는다 (본인 결정, 2026-11-11).
-# 주소는 테마가 label 아래에 그대로 보여 준다. label은 무엇이 있는 곳인지만 쓴다.
-- href: https://elioground.com
-  label: 웹 이력서 · 블로그 · 게임
-- href: https://github.com/dudwns0921
-  label: GitHub
+# 맨 아래 링크 목록 (Additional). 비워 두면 절이 통째로 사라진다.
+# 2026-12-24 본인 요청으로 비웠다: GitHub는 소개글 아래 단추(profile.yaml links)로 올렸고, 웹 이력서 · 블로그 · 게임 링크도 뺐다.
+[]

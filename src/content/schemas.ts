@@ -101,8 +101,21 @@ export const additionalSchema = z
 
 export const profileSchema = z
   .object({
-    greeting: z.array(z.string().min(1)).length(3),
+    // 맨 위 작은 글씨 한 줄(없어도 된다)과 큰 제목 (2026-12-24, 그전의 인사말 세 줄을 바꿈)
+    eyebrow: z.string().min(1).optional(),
+    headline: z.string().min(1),
+    // 큰 제목 옆 원형 사진 (public/ 아래 경로)
+    photo: z.string().startsWith('/').optional(),
     paragraphs: z.array(z.string().min(1)).min(1),
+    // 소개글 아래 '이메일 보내기' 단추의 주소.
+    email: z.email().optional(),
+    // 이메일 옆 링크 단추 (GitHub 등). 회색 테두리 알약이다.
+    links: z.array(additionalSchema).optional(),
+    // 이메일 아래 큰 숫자 칸. value는 크게, label은 그 아래 한 줄.
+    highlights: z
+      .array(z.object({ value: z.string().min(1), label: z.string().min(1) }).strict())
+      .max(4)
+      .optional(),
   })
   .strict();
 
@@ -176,6 +189,8 @@ export const siteSchema = z
     description: z.string().min(1),
     origin: z.literal('https://elioground.com'),
     author: z.string().min(1),
+    // 머리 왼쪽 로고 글자. 없으면 운영 주소의 도메인 이름을 쓴다.
+    brand: z.string().min(1).optional(),
     blog: z.object({ title: z.string().min(1), description: z.string().min(1) }).strict(),
     games: z.object({ title: z.string().min(1), description: z.string().min(1) }).strict(),
   })

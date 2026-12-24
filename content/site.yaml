@@ -4,6 +4,8 @@ description: 운전자 경험을 책임지는 앱 · 서비스 계층의 SDV 전
 # 운영 주소. PDF 안의 내부 링크와 RSS의 글 주소가 이 값으로 시작한다.
 origin: https://elioground.com
 author: Jung Young Joon
+# 머리 왼쪽 로고 글자 (2026-12-24 본인 결정, 그전은 도메인 이름 elioground).
+brand: 정영준
 # 블로그 이름은 Hexo 때(_config.yml title)와 같다.
 blog:
   title: Elio's Blog

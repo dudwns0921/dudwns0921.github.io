@@ -28,7 +28,7 @@ const linkClass = (item: NavItem) =>
 ---
 
 <header class={`no-pdf flex items-center gap-x-6 py-6 ${brand ? 'justify-between' : 'justify-end'}`}>
-  {brand && <a href={brand.href} class="text-2xl font-bold break-keep">{brand.label}<DotComponent /></a>}
+  {brand && <a href={brand.href} class="text-2xl font-bold break-keep">{brand.label}</a>}
 
   <nav class="hidden items-center gap-x-4 sm:flex" aria-label="사이트 메뉴">
     {items.map((item) => <a href={item.href} class={linkClass(item)} aria-current={item.active ? 'page' : undefined}>{item.label}</a>)}

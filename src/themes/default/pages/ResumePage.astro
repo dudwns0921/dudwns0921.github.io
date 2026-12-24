@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResumeHeader from '../components/ResumeHeader';
+import ResumeHighlights from '../components/ResumeHighlights';
+import ContactLink from '../components/ContactLink';
 import WorkExperience from '../components/workExprience/WorkExperience';
 import Activity from '../components/activity/Activity';
 import Education from '../components/education/Education';
@@ -19,7 +21,14 @@ const { site, resume, pdfUrl } = Astro.props;
 
 <BaseLayout site={site} title={site.title} description={site.description}>
   <SiteShell site={site} current="resume" pdfUrl={pdfUrl} mainClass="flex flex-col gap-8">
-    <ResumeHeader profile={resume.profile} />
+    <div class="flex flex-col gap-5">
+      <ResumeHeader profile={resume.profile} printName={site.brand} />
+      <div class="flex flex-wrap gap-2">
+        {resume.profile.email && <ContactLink href={`mailto:${resume.profile.email}`} label="이메일 보내기" primary />}
+        {resume.profile.links?.map((link) => <ContactLink href={link.href} label={link.label} />)}
+      </div>
+      {resume.profile.highlights && <ResumeHighlights items={resume.profile.highlights} />}
+    </div>
     <WorkExperience items={resume.workExperiences} />
     <Activity items={resume.activities} />
     <Award items={resume.awards} />

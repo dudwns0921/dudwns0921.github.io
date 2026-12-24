@@ -20,9 +20,10 @@ test('resume and games parse', async () => {
 test('profile paragraphs keep the text', async () => {
   const { profile } = await getResume();
   const text = stripInline(profile.paragraphs.join(' '));
-  expect(text).toContain('4년 연속 전사 상위 2% 인사평가 최고 등급');
-  expect(text).toContain('588팀 중 본선 10팀');
-  expect(profile.greeting).toEqual(['안녕하세요,', '믿고 맡길 수 있는', '정영준입니다']);
+  expect(text).toContain('앱 · 서비스 계층의 SDV 전문가');
+  expect(text).toContain('사내 AI 챌린지 1위와 전사 도입');
+  expect(profile.headline).toBe('차량 속 웹앱부터 AAOS 앱까지, 운전자가 쓰는 서비스를 만듭니다');
+  expect(profile.highlights?.map((h) => h.value)).toEqual(['6곳', '상위 2%', '1위', '3위']);
 });
 
 test('schema rejects unknown field', () => {
