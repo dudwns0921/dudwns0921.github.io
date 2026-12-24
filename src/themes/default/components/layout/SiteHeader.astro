@@ -55,7 +55,7 @@ const linkClass = (item: NavItem) =>
     aria-hidden="true"
   ></div>
   <aside
-    class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] translate-x-full flex-col gap-6 overflow-y-auto bg-white p-6 shadow-xl transition-transform duration-300 ease-out group-data-open:translate-x-0 motion-reduce:transition-none"
+    class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] translate-x-full flex-col gap-6 overflow-y-auto overscroll-contain bg-white p-6 shadow-xl will-change-transform transition-transform duration-300 ease-out group-data-open:translate-x-0 motion-reduce:transition-none"
     role="dialog"
     aria-modal="true"
     aria-label="사이트 메뉴"
@@ -70,7 +70,7 @@ const linkClass = (item: NavItem) =>
     </div>
     <nav class="flex flex-col gap-1 text-lg">
       {items.map((item) => (
-        <a href={item.href} class={`rounded px-2 py-2 hover:bg-gray-100 ${item.active ? 'font-semibold text-gray-900' : 'text-gray-700'}`} aria-current={item.active ? 'page' : undefined}>
+        <a href={item.href} class={`rounded px-2 py-2 outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-400 ${item.active ? 'font-semibold text-gray-900' : 'text-gray-700'}`} aria-current={item.active ? 'page' : undefined}>
           {item.label}
         </a>
       ))}
@@ -79,7 +79,7 @@ const linkClass = (item: NavItem) =>
       <nav class="flex flex-col gap-1 border-t border-gray-200 pt-4">
         <span class="px-2 pb-1 text-sm text-gray-500">블로그</span>
         {subItems.map((item) => (
-          <a href={item.href} class={`rounded px-2 py-2 hover:bg-gray-100 ${item.active ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>{item.label}</a>
+          <a href={item.href} class={`rounded px-2 py-2 outline-none hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-400 ${item.active ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>{item.label}</a>
         ))}
       </nav>
     )}
@@ -95,6 +95,8 @@ const linkClass = (item: NavItem) =>
   const drawer = document.getElementById('site-drawer');
   const opener = document.querySelector<HTMLButtonElement>('.site-drawer-open');
   // 트랜지션 길이 (duration-300과 맞춘다). 닫는 애니메이션이 끝난 뒤 hidden을 다시 건다.
+  // 열 때도 닫을 때와 같은 300ms ease-out (2026-12-24 본인: '열릴 때 닫힐 때를 비슷하게'). 열 때 '확' 튀던 것은
+  // 첫 프레임이 건너뛰어진 탓이라, 아래에서 한 프레임 그린 뒤 연다.
   const DURATION_MS = 300;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (drawer && opener) {
@@ -106,8 +108,8 @@ const linkClass = (item: NavItem) =>
       clearTimeout(hideTimer);
       if (open) {
         drawer.hidden = false;
-        void drawer.offsetWidth; // 닫힌 위치를 먼저 그려야 열릴 때 움직임이 보인다
-        drawer.dataset.open = '';
+        // 닫힌 위치를 한 프레임 그린 뒤 열어야 움직임이 끊기지 않는다 (강제 reflow 대신 다음 프레임).
+        requestAnimationFrame(() => requestAnimationFrame(() => (drawer.dataset.open = '')));
       } else {
         delete drawer.dataset.open;
         if (reducedMotion.matches) drawer.hidden = true;
@@ -115,8 +117,9 @@ const linkClass = (item: NavItem) =>
       }
       opener.setAttribute('aria-expanded', String(open));
       document.documentElement.style.overflow = open ? 'hidden' : '';
-      if (open) drawer.querySelector<HTMLElement>('nav a')?.focus();
-      else opener.focus();
+      // 움직이는 동안 초점을 옮기면 브라우저가 스크롤을 건드려 끊겨 보인다. 스크롤 없이 옮긴다.
+      if (open) drawer.querySelector<HTMLElement>('nav a')?.focus({ preventScroll: true });
+      else opener.focus({ preventScroll: true });
     };
     opener.addEventListener('click', () => setOpen(true));
     drawer.querySelectorAll('.site-drawer-close').forEach((el) => el.addEventListener('click', () => setOpen(false)));

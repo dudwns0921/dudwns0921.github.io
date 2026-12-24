@@ -20,6 +20,23 @@
   font-display: swap;
 }
 
+/* 모바일 확대 방지 (2026-12-24 본인 요청).
+   - text-size-adjust: 가로로 돌렸을 때 iOS가 글자를 멋대로 키우는 것을 막는다.
+   - touch-action: manipulation: 두 번 탭 확대를 막는다. 두 손가락 확대(접근성)는 그대로 둔다.
+   - 입력칸 16px: iOS는 16px보다 작은 입력칸에 초점이 가면 화면을 확대한다. */
+html {
+  /* 모바일에서 누를 때 생기는 하늘색 강조(탭 하이라이트)를 없앤다. 키보드 초점 표시는 focus-visible로 따로 둔다. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+input,
+textarea,
+select {
+  font-size: max(16px, 1em);
+}
+
 body {
   font-family: 'Pretendard', ui-sans-serif, system-ui, sans-serif;
 }
