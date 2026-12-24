@@ -3,7 +3,7 @@
 - title: 오비고
   subInfo: 2022.03 - 현재
   subInfo2: Frontend · Android Developer
-  description: 차량용 인포테인먼트 플랫폼과 서비스를 만드는 모빌리티 소프트웨어 기업.
+  description: 차량용 AI 콘텐츠, AI 차량관리, 피지컬 AI의 세 축으로 사업을 펼치는 모빌리티 AI 기업.
   # 2026.10 Mobility Service 2팀(Web Frontend)에서 1팀(Android)으로 옮겼다. 팀마다 묶어 소제목(팀 · 기간) 아래에 프로젝트를 둔다.
   teams:
     - name: Mobility Service 1팀 (Native)
