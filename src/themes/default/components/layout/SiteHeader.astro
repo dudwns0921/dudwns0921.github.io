@@ -3,7 +3,6 @@
 // 좁은 화면은 로고 + 메뉴 단추이고 단추를 누르면 오른쪽에서 사이드 메뉴가 밀려 들어온다
 // (배경은 서서히 어두워지고, 닫을 때는 반대로. 움직임 줄이기 설정이면 바로 열고 닫는다).
 // 머리 전체가 no-pdf라 이력서 PDF에는 나오지 않는다.
-import DotComponent from '../common/DotComponent';
 import DownloadPDFButton from '../DownloadPDFButton';
 
 export interface NavItem {
@@ -62,7 +61,7 @@ const linkClass = (item: NavItem) =>
     aria-label="사이트 메뉴"
   >
     <div class="flex items-center justify-between">
-      <span class="text-xl font-bold">메뉴<DotComponent /></span>
+      <span class="text-xl font-bold">메뉴</span>
       <button type="button" class="site-drawer-close -mr-2 flex h-10 w-10 items-center justify-center rounded text-gray-700 hover:bg-gray-100" aria-label="메뉴 닫기">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M6 6l12 12M18 6L6 18" />

@@ -1,5 +1,3 @@
-import DotComponent from './DotComponent';
-
 export interface InfoItemProps {
   title: string;
   subInfo: string;
@@ -16,7 +14,6 @@ const InfoItem = ({ title, subInfo, subInfo2, description, keepTogether = true, 
     <div className={keepTogether ? 'break-inside-avoid' : undefined}>
       <div className={`font-semibold ${titleSize} break-keep break-after-avoid`}>
         {title}
-        <DotComponent />
       </div>
       <div className="text-lg">{subInfo}</div>
       <div className="text-lg">{subInfo2}</div>

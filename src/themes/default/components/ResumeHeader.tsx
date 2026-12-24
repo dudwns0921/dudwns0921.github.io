@@ -1,5 +1,4 @@
 import type { Profile } from '@/content/types';
-import DotComponent from './common/DotComponent';
 import StrongComponent from './common/StrongComponent';
 import { renderInline } from './common/Inline';
 
@@ -21,7 +20,7 @@ const ResumeHeader = ({ profile, printName }: { profile: Profile; printName?: st
               {i < all.length - 1 && <span className="md:hidden"> </span>}
             </span>
           ))}
-          <DotComponent />
+          .
         </h1>
         {profile.photo && (
           <img
