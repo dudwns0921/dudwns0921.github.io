@@ -1,6 +1,6 @@
 # 사이트 전체에 쓰는 값. 페이지 제목 · 설명 · Open Graph · RSS가 여기서 온다.
-title: 정영준 | AI 네이티브 개발자 이력서
-description: 차량용 웹 · 앱을 만들어 온 5년차 개발자 정영준의 이력서입니다. 일하는 모든 과정에 AI를 녹여 냅니다.
+title: 정영준 | 차량 앱 개발자 이력서
+description: 운전자 경험을 책임지는 앱 · 서비스 계층의 SDV 전문가를 목표로 하는 5년차 차량 앱 개발자 정영준의 이력서입니다.
 # 운영 주소. PDF 안의 내부 링크와 RSS의 글 주소가 이 값으로 시작한다.
 origin: https://elioground.com
 author: Jung Young Joon
