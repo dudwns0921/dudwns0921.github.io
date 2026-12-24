@@ -51,11 +51,11 @@ const linkClass = (item: NavItem) =>
 
 <div id="site-drawer" class="group no-pdf fixed inset-0 z-50 sm:hidden" hidden>
   <div
-    class="site-drawer-close absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 ease-out group-data-open:opacity-100 motion-reduce:transition-none"
+    class="site-drawer-close absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 ease-out group-data-open:ease-[cubic-bezier(0.3,0,0.2,1)] group-data-open:opacity-100 motion-reduce:transition-none"
     aria-hidden="true"
   ></div>
   <aside
-    class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] translate-x-full flex-col gap-6 overflow-y-auto overscroll-contain bg-white p-6 shadow-xl will-change-transform transition-transform duration-300 ease-out group-data-open:translate-x-0 motion-reduce:transition-none"
+    class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] translate-x-full flex-col gap-6 overflow-y-auto overscroll-contain bg-white p-6 shadow-xl will-change-transform transition-transform duration-300 ease-out group-data-open:ease-[cubic-bezier(0.3,0,0.2,1)] group-data-open:translate-x-0 motion-reduce:transition-none"
     role="dialog"
     aria-modal="true"
     aria-label="사이트 메뉴"
@@ -95,8 +95,9 @@ const linkClass = (item: NavItem) =>
   const drawer = document.getElementById('site-drawer');
   const opener = document.querySelector<HTMLButtonElement>('.site-drawer-open');
   // 트랜지션 길이 (duration-300과 맞춘다). 닫는 애니메이션이 끝난 뒤 hidden을 다시 건다.
-  // 열 때도 닫을 때와 같은 300ms ease-out (2026-12-24 본인: '열릴 때 닫힐 때를 비슷하게'). 열 때 '확' 튀던 것은
-  // 첫 프레임이 건너뛰어진 탓이라, 아래에서 한 프레임 그린 뒤 연다.
+  // 열 때도 닫을 때와 같은 300ms (2026-12-24 본인: '열릴 때 닫힐 때를 비슷하게'). 다만 ease-out(0,0,0.2,1)은 첫 프레임에
+  // 크게 움직여 열 때 '확' 열려 보이므로(두 번째 열 때부터 특히), 열 때만 출발을 늦춘 cubic-bezier(0.3,0,0.2,1)를 쓴다.
+  // 첫 프레임이 건너뛰어지지 않게 한 프레임 그린 뒤 연다.
   const DURATION_MS = 300;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   if (drawer && opener) {
